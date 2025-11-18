@@ -1,0 +1,36 @@
+/* Kontener dla wszystkich kafelków w jednej linii */
+.kafelkowy-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+/* Każdy kafelek osobno */
+.kafelek-admin {
+    flex: 1; /* Każdy kafelek zajmuje równą szerokość */
+    min-width: 150px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #f7f7f7;
+    box-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+}
+
+/* Nagłówek kafelka */
+.kafelek-admin-header {
+    font-weight: bold;
+    background-color: #007bff;
+    color: white;
+    text-align: center;
+    border-radius: 6px 6px 0 0;
+    padding: 5px;
+    margin-bottom: 5px;
+}
+
+/* Ciało kafelka */
+.kafelek-admin-body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}

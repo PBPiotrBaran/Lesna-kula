@@ -1,0 +1,20 @@
+<div class="d-flex justify-content-center gap-3 flex-wrap">
+    {% for dzien in dni %}
+        {% if forloop.counter0 == SRODKOWY_INDEX %}
+            {# Środkowy kafelek = wybrana_data #}
+            <a href="?data={{ dzien|date:'Y-m-d' }}"
+               class="btn btn-warning text-white d-flex flex-column align-items-center justify-content-center mb-2"
+               style="width:120px; height:100px; border-radius:12px;">
+                <span class="fw-bold">{{ dzien|date:"D" }}</span>
+                <span>{{ dzien|date:"d M" }}</span>
+            </a>
+        {% else %}
+            <a href="?data={{ dzien|date:'Y-m-d' }}"
+               class="btn btn-outline-primary d-flex flex-column align-items-center justify-content-center mb-2"
+               style="width:120px; height:100px; border-radius:12px;">
+                <span class="fw-bold">{{ dzien|date:"D" }}</span>
+                <span>{{ dzien|date:"d M" }}</span>
+            </a>
+        {% endif %}
+    {% endfor %}
+</div>

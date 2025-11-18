@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leśna Kula</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+
+
+  <!--  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet"> -->
+    <!-- AOS CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@3.0.0-beta.6/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-black: #111111;
+            --primary-white: #ffffff;
+            --accent-orange: #ff6600;
+            --accent-orange-dark: #e65c00;
+            --text-dark: #222222;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary-white);
+            color: var(--text-dark);
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--primary-black);
+        }
+
+        .navbar-brand, .navbar-nav .nav-link {
+            color: var(--primary-white);
+            font-weight: bold;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--accent-orange);
+        }
+
+        /* Hero Section */
+       .hero {
+            height: 90vh;
+    height: 90vh;
+    background: linear-gradient(
+                135deg,
+                rgba(0, 180, 255, 0.55),    /* jasny neonowy błękit */
+                rgba(0, 140, 255, 0.50),    /* klasyczny neon blue */
+                rgba(0, 100, 220, 0.60)     /* głębszy zimny neon */
+             ),
+             url('https://images.unsplash.com/photo-1576675784032-01a8d049b2b6?...')
+             center/cover no-repeat;
+
+    backdrop-filter: blur(4px) saturate(1.5);
+    filter: brightness(1.1) contrast(1.18);
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--primary-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 18px rgba(0,0,0,0.7);
+    background: linear-gradient(45deg, #ff6600, #ff9900);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero .btn {
+            margin: 0 10px;
+            padding: 12px 35px;
+            font-weight: 600;
+            border-radius: 50px;
+            border: 2px solid var(--accent-orange);
+            background: rgba(255,102,0,0.2);
+            color: var(--primary-white);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .hero .btn:hover {
+            background: var(--accent-orange);
+            color: var(--primary-white);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        /* Info Section */
+        .info-section {
+            padding: 80px 20px;
+            background-color: var(--primary-white);
+        }
+
+        .info-section .card {
+            border-radius: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            background: #f9f9f9;
+        }
+
+        .info-section .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .info-section .card i {
+            font-size: 3rem;
+            color: var(--accent-orange);
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero .btn {
+                padding: 10px 20px;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md">
+        <div class="container">
+            <a class="navbar-brand" href="#">LEŚNA KULA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="color:white;">&#9776;</span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/">Logowanie</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'kontakt' %}">Kontakt</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 data-aos="fade-down" data-aos-duration="1000">Witamy w kręgielni "LEŚNA KULA"!</h1>
+        <p data-aos="fade-up" data-aos-duration="1000">Twoje miejsce spotkań i relaksu 🎳🔥</p>
+        <div data-aos="zoom-in" data-aos-duration="1000">
+            <a href="/admin/" class="btn btn-lg">Logowanie</a>
+            <a href="{% url 'kontakt' %}" class="btn btn-lg">Kontakt</a>
+        </div>
+    </section>
+
+    <!-- Info Cards Section -->
+    <section class="info-section">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card p-4 h-100">
+                        <i class="bi bi-balloon"></i>
+                        <h4>Rozrywka dla każdego</h4>
+                        <p>Spędź czas w przyjaznej atmosferze, grając w kręgle lub uczestnicząc w naszych wydarzeniach.</p>
+                        <a href="#" class="btn btn-accent">Dowiedz się więcej</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card p-4 h-100">
+                        <i class="bi bi-people"></i>
+                        <h4>Spotkania i integracja</h4>
+                        <p>Idealne miejsce na rodzinne wyjścia, spotkania firmowe czy wieczory z przyjaciółmi.</p>
+                        <a href="#" class="btn btn-accent">Dowiedz się więcej</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card p-4 h-100">
+                        <i class="bi bi-calendar-check"></i>
+                        <h4>Rezerwacje online</h4>
+                        <p>Zarezerwuj tor online i zaplanuj swój czas w kręgielni wygodnie i szybko.</p>
+                        <a href="#" class="btn btn-accent">Dowiedz się więcej</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Leśna Kula. Wszystkie prawa zastrzeżone.
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@3.0.0-beta.6/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true });
+    </script>
+</body>
+</html>
